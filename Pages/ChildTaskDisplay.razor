@@ -1,0 +1,20 @@
+
+<div>
+<p>@TaskName</p>
+<button @onclick="MarkAsCompleted">Mark As Complete</button>
+</div>
+@code
+{
+    [Parameter]
+    public string TaskName{get; set;}
+    [Parameter]
+    public EventCallback<string> onTaskCompleted{get; set;}
+    private void MarkAsCompleted()
+    {
+        onTaskCompleted.InvokeAsync(TaskName);
+    }
+}
+
+
+
+

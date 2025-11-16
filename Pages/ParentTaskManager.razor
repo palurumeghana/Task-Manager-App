@@ -1,0 +1,15 @@
+@page "/tasks"
+<h3>Task Manager</h3>
+@foreach(var task in TaskList)
+{
+    <ChildTaskDisplay TaskName="@task" onTaskCompleted="HandleTaskCompleted" />
+
+}
+@code{
+    private List<string> TaskList = new List<string>{"Task1", "Task2", "Task3"};
+    private void HandleTaskCompleted(string completedTask)
+    {
+        TaskList.Remove(completedTask);
+        StateHasChanged();
+    }
+}
